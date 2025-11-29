@@ -1,0 +1,138 @@
+<!DOCTYPE html> 
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Payment - Apex Coffee Roasters</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            background-color: #f7f3e9;
+            font-family: 'Lato', sans-serif;
+            padding: 20px;
+        }
+
+        .pay-container {
+            max-width: 600px;
+            margin: 0 auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+
+        h1 {
+            text-align: center;
+            color: #3d2c1d;
+            font-family: 'Playfair Display', serif;
+            margin-bottom: 25px;
+        }
+
+        .amount-box {
+            background: #f5e8d4;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 25px;
+            text-align: center;
+            font-size: 1.3rem;
+            color: #3d2c1d;
+            font-weight: bold;
+        }
+
+        .pay-btn, .cod-btn {
+            width: 100%;
+            padding: 12px;
+            background: #c9a961;
+            color: #3d2c1d;
+            font-weight: bold;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1.1rem;
+            margin-top: 12px;
+        }
+
+        .pay-btn:hover, .cod-btn:hover {
+            background: #b89c51;
+        }
+
+        .cod-btn {
+            background: #3d2c1d;
+            color: #fff;
+        }
+
+        .cod-btn:hover {
+            background: #2a1f14;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="pay-container">
+        <h1>Complete Your Payment</h1>
+
+        <div class="amount-box">
+            Total Amount: ₹<span id="amount">0</span>
+        </div>
+
+        <!-- Razorpay -->
+        <button class="pay-btn" onclick="payNow()">Pay Securely</button>
+
+        <!-- Cash on Delivery -->
+        <button class="cod-btn" onclick="cashOnDelivery()">Cash on Delivery</button>
+
+    </div>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+    <script>
+        // Load total from checkout
+        let totalAmount = localStorage.getItem("finalTotal") || 0;
+        document.getElementById("amount").innerText = totalAmount;
+
+        // Razorpay Payment
+        function payNow() {
+            var options = {
+                "key": "rzp_test_1234567890",
+                "amount": totalAmount * 100,
+                "currency": "INR",
+                "name": "Apex Coffee Roasters",
+                "description": "Order Payment",
+
+                "handler": function (response) {
+                    localStorage.removeItem("cart"); // Clear cart
+                    window.location.href = "succes.html"; // Go to success
+                },
+
+                "prefill": {
+                    "name": localStorage.getItem("custName"),
+                    "email": localStorage.getItem("custEmail"),
+                    "contact": localStorage.getItem("custPhone")
+                },
+
+                "theme": { "color": "#c9a961" }
+            };
+
+            var rzp = new Razorpay(options);
+            rzp.open();
+        }
+
+        // Cash on Delivery
+        function cashOnDelivery() {
+
+    // Clear the cart
+    localStorage.removeItem("cart");
+
+    // Optional message
+    alert("Your order has been placed successfully! Cash on Delivery selected.");
+
+    // Redirect to success page
+    window.location.href = "succes.html";
+}
+
+    </script>
+
+</body>
+</html>

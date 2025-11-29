@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apex Coffee Roasters - Artisan Coffee</title>
+    <link rel="stylesheet" href="style.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<a href="order_history.php" style="margin-left:20px; color:#3d2c1d; font-weight:bold;">
+    Order History
+</a>
+
+</head>
+
+<body>
+
+<header>
+    <div class="container">
+        <a href="index.html" class="logo">Apex Coffee Roasters</a>
+
+        <nav>
+            <ul>
+                <li><a href="#shop">Shop</a></li>
+                <li><a href="#beans">Our Beans</a></li>
+                <li><a href="process.html">The Process</a></li>
+                <li><a href="#about">About Us</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+
+        <div class="nav-icons">
+            <a href="#"><i class="fas fa-search"></i></a>
+
+            <a href="cart.html" id="cart-icon">
+                <i class="fas fa-shopping-cart"></i>
+                <span id="cart-count"
+                    style="background:#c9a961;color:#3d2c1d;padding:2px 6px;border-radius:50%;font-size:12px;position:relative;top:-10px;left:-5px;">
+                    0
+                </span>
+            </a>
+            <a href="register.html">Register</a>
+
+
+
+            <a href="#"><i class="fas fa-user"></i></a>
+        </div>
+    </div>
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Discover Your Perfect Cup</h1>
+            <p>Artisanally roasted, ethically sourced coffee beans delivered fresh to your door.</p>
+            <a href="#shop" class="btn">Shop Our Collection</a>
+        </div>
+    </section>
+
+    <!-- PRODUCTS -->
+    <section id="shop" class="featured-products">
+        <div class="container">
+            <h2>Our Best-Sellers</h2>
+
+            <div class="product-grid">
+
+                <!-- ETHIOPIAN -->
+                <div class="product-card">
+    <img src="ethiopian-beans.jpg" alt="Ethiopian Yirgacheffe">
+    <h3>Ethiopian Yirgacheffe</h3>
+    <p class="product-subtitle">Single Origin • Light Roast</p>
+    <p>Bright, floral, with notes of lemon & blueberry.</p>
+    <p class="price">₹549</p>
+
+    <a href="#" class="btn add-to-cart"
+        data-name="Ethiopian Yirgacheffe"
+        data-price="549"
+        data-image="ethiopian-beans.jpg">Add to Cart</a>
+</div>
+
+
+                <!-- COLOMBIAN -->
+                <div class="product-card">
+                    <img src="colombian-powder.jpg" alt="Colombian Supremo">
+                    <h3>Colombian Supremo</h3>
+                    <p class="product-subtitle">Single Origin • Medium Roast</p>
+                    <p>Balanced, nutty, with a rich chocolatey finish.</p>
+                    <p class="price">₹499</p>
+
+                    <a href="#" class="btn add-to-cart"
+                        data-name="Colombian Supremo"
+                        data-image="colombian-powder.jpg">
+                        Add to Cart
+                    </a>
+                </div>
+
+                <!-- ESPRESSO -->
+                <div class="product-card">
+                    <img src="espresso-blend.jpg" alt="Espresso Blend">
+                    <h3>The Daily Grind Espresso Blend</h3>
+                    <p class="product-subtitle">House Blend • Medium-Dark Roast</p>
+                    <p>Bold, robust, with a velvety crema.</p>
+                    <p class="price">₹529</p>
+
+                    <a href="#" class="btn add-to-cart"
+                        data-name="The Daily Grind Espresso Blend"
+                        data-image="espresso-blend.jpg">
+                        Add to Cart
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT -->
+     <section id="about" class="about-us">
+            <div class="container">
+                <div class="about-content">
+                    <!-- IMPORTANT: Replace image src with your file name -->
+                    <img src="founder-photo.jpg" alt="Photo of the founder">
+                    <div class="about-text">
+                        <h2>More Than Just Coffee—It's Our Passion</h2>
+                        <p>Hi, I'm <strong>Vania Paulene</strong>, the founder of Apex Coffee Roasters.</p>
+                        <p>My journey with coffee didn't start in a boardroom; it started on a small, sun-drenched farm in the highlands of Guatemala. I was traveling, trying to find a deeper connection to the world, and I found it in a simple, hand-poured cup of coffee. It was complex, vibrant, and told the story of the land, the people, and the process.</p>
+                        <p>When I returned home, I realized that most people were missing out on this incredible experience. Supermarket coffee was flat, lifeless, and a world away from what I had tasted. So, I decided to do something about it.</p>
+                        <p>I started small, with a single drum roaster in my garage, obsessing over every variable—the temperature, the time, the origin of the bean. My goal was simple: to bring that same exceptional, ethically sourced coffee I discovered on my travels to your cup.</p>
+                        <p>At Apex Coffee Roasters, we're not just selling coffee; we're sharing a passion. We partner directly with farmers who care as much about quality as we do, and we roast every single batch in-house to ensure it reaches you at the peak of its flavor.</p>
+                        <p>This isn't just a business to me; it's a continuation of that journey. I hope you enjoy every sip as much as I enjoy bringing it to you.</p>
+                        <p class="signature">Warmly,<br><strong>Vania Paulene</strong></p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer>
+    <div class="container">
+        <div class="footer-content">
+            <div class="footer-column">
+                <h4>Shop</h4>
+                <ul>
+                    <li><a href="#">All Coffee</a></li>
+                    <li><a href="#">Coffee Beans</a></li>
+                    <li><a href="#">Coffee Powder</a></li>
+                    <li><a href="#">Gift Sets</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Learn</h4>
+                <ul>
+                    <li><a href="#">The Roasting Process</a></li>
+                    <li><a href="#">Brewing Guides</a></li>
+                    <li><a href="#">Coffee Glossary</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Our Farmers</a></li>
+                    <li><a href="#">Shipping & Returns</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-column">
+                <h4>Follow Us</h4>
+                <div class="social-icons">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2023 Apex Coffee Roasters. All Rights Reserved.</p>
+        </div>
+    </div>
+</footer>
+
+<!-- CART SCRIPT (FINAL FIXED VERSION) -->
+<script>
+    document.addEventListener("DOMContentLoaded", updateCartCount);
+
+    const buttons = document.querySelectorAll(".add-to-cart");
+
+    buttons.forEach(btn => {
+        btn.addEventListener("click", e => {
+            e.preventDefault();
+
+            let card = btn.closest(".product-card");
+
+            // Extract price from <p class="price">₹549</p>
+            let priceText = card.querySelector(".price").innerText.replace("₹", "").trim();
+            let price = parseFloat(priceText);
+
+            let name = btn.dataset.name;
+            let image = btn.dataset.image;
+
+            addToCart(name, price, image);
+        });
+    });
+
+    function addToCart(name, price, image) {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+        if (isNaN(price)) {
+            alert("Price error: invalid product price.");
+            return;
+        }
+
+        let item = cart.find(p => p.name === name);
+
+        if (item) {
+            item.quantity++;
+        } else {
+            cart.push({ name, price, image, quantity: 1 });
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        updateCartCount();
+        alert(name + " added to cart!");
+    }
+
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let count = cart.reduce((sum, i) => sum + i.quantity, 0);
+        document.getElementById("cart-count").innerText = count;
+    }
+</script>
+
+</body>
+</html>

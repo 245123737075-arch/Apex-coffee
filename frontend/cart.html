@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Apex Coffee Roasters</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<a href="order_history.php" style="margin-left:20px; color:#3d2c1d; font-weight:bold;">
+    Order History
+</a>
+
+
+
+
+
+    <style>
+        body {
+    background: 
+        linear-gradient(rgba(255,255,255,0.70), rgba(255,255,255,0.70)),
+        url("checkout-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+
+        header {
+            background: white;
+            padding: 15px;
+            border-bottom: 1px solid #e4d8c3;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            color: #3d2c1d;
+            text-align: center;
+            margin: 30px 0;
+        }
+
+        .cart-container {
+    max-width: 900px;
+    margin: 0 auto;
+    background: #ffffff;
+    padding: 25px;
+    padding-bottom: 40px;   /* <-- ADD THIS LINE */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+        .cart-item {
+            display: flex;
+            align-items: center;
+            border-bottom: 1px solid #ddd;
+            padding: 15px 0;
+        }
+
+        .cart-item img {
+            width: 120px;
+            height: 120px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-right: 20px;
+        }
+
+        .cart-details {
+            flex: 1;
+        }
+
+        .cart-details h3 {
+            margin: 0;
+            color: #3d2c1d;
+        }
+
+        .cart-details p {
+            margin: 3px 0;
+            color: #5a4635;
+        }
+
+        .quantity-controls {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 10px 0;
+        }
+
+        .quantity-controls button {
+            background: #c9a961;
+            border: none;
+            padding: 6px 12px;
+            cursor: pointer;
+            color: #3d2c1d;
+            font-weight: bold;
+            border-radius: 5px;
+        }
+
+        .remove-btn {
+            background: #b84c4c;
+            color: white;
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        .cart-total {
+            text-align: right;
+            font-size: 1.5rem;
+            margin-top: 20px;
+            color: #3d2c1d;
+        }
+
+        .checkout-btn {
+    display: block;
+    width: 60%;                /* smaller width so it's centered */
+    margin: 25px auto;         /* adds space above & below */
+    padding: 14px 0;           /* clean vertical padding */
+    background: #c9a961;
+    color: #3d2c1d;
+    font-weight: bold;
+    border-radius: 10px;       /* softer round corners */
+    text-align: center;
+    text-decoration: none;
+    font-size: 1.2rem;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.15);  /* soft shadow */
+    transition: 0.2s ease;
+}
+
+.checkout-btn:hover {
+    background: #b89c51;
+    transform: translateY(-2px);
+}
+
+        .checkout-btn:hover {
+            background: #b89c51;
+        }
+    </style>
+</head>
+
+<body>
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Your Cart - Apex Coffee Roasters</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+
+    <!-- FIX FOR CART ICON -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        /* your existing CSS */
+    </style>
+</head>
+
+
+<h1>Your Shopping Cart</h1>
+
+<div class="cart-container" id="cart-container"></div>
+
+<script>
+    function loadCart() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let container = document.getElementById("cart-container");
+
+        if (cart.length === 0) {
+            container.innerHTML = "<p style='text-align:center;'>Your cart is empty.</p>";
+            return;
+        }
+
+        let html = "";
+        let total = 0;
+
+        cart.forEach((item, index) => {
+
+            let price = parseFloat(item.price);
+
+            if (isNaN(price)) {  
+                price = 0;  
+                item.price = 0;  
+            }
+
+            total += price * item.quantity;
+
+            html += `
+                <div class="cart-item">
+                    <img src="${item.image}" alt="${item.name}">
+                    <div class="cart-details">
+                        <h3>${item.name}</h3>
+                        <p>Price: ₹${price}</p>
+
+                        <div class="quantity-controls">
+                            <button onclick="updateQuantity(${index}, -1)">-</button>
+                            <span>${item.quantity}</span>
+                            <button onclick="updateQuantity(${index}, 1)">+</button>
+                        </div>
+
+                        <button class="remove-btn" onclick="removeItem(${index})">Remove</button>
+                    </div>
+                </div>
+            `;
+        });
+
+        localStorage.setItem("finalTotal", total);
+
+html += `<p class="cart-total">Total: ₹${total}</p>`;
+html += `<a href="checkout.html" class="checkout-btn">Proceed to Checkout</a>`;
+
+container.innerHTML = html;
+
+
+
+        container.innerHTML = html;
+    }
+
+    function updateQuantity(index, change) {
+        let cart = JSON.parse(localStorage.getItem("cart"));
+        cart[index].quantity += change;
+
+        if (cart[index].quantity <= 0) {
+            cart.splice(index, 1);
+        }
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+        updateCartCount();
+    }
+
+    function removeItem(index) {
+        let cart = JSON.parse(localStorage.getItem("cart"));
+        cart.splice(index, 1);
+
+        localStorage.setItem("cart", JSON.stringify(cart));
+        loadCart();
+        updateCartCount();
+    }
+
+    function updateCartCount() {
+        let cart = JSON.parse(localStorage.getItem("cart")) || [];
+        let total = cart.reduce((sum, i) => sum + i.quantity, 0);
+        document.getElementById("cart-count").innerText = total;
+    }
+
+    loadCart();
+    updateCartCount();
+</script>
+
+</body>
+</html>

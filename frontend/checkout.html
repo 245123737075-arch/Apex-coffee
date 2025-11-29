@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout - Apex Coffee Roasters</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+<a href="order_history.php" style="margin-left:20px; color:#3d2c1d; font-weight:bold;">
+    Order History
+</a>
+
+    <style>
+        body {
+    background:
+        linear-gradient(rgba(247,243,233,0.75), rgba(247,243,233,0.75)),
+        url("about-bg.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+
+    font-family: 'Lato', sans-serif;
+    margin: 0;
+    padding: 0;
+}
+input, textarea {
+    width: 100%;
+    padding: 14px 18px;        /* bigger inside padding */
+    margin: 8px 0 20px;        /* space between fields */
+    border: 1px solid #c9a961;
+    border-radius: 8px;
+    font-size: 1rem;
+    box-sizing: border-box;
+}
+
+
+        h1 {
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            color: #3d2c1d;
+        }
+
+        .checkout-box {
+    max-width: 700px;
+    margin: 0 auto;
+    background: white;
+    padding: 25px;
+    padding-bottom: 40px;  /* ADDED spacing for button */
+    border-radius: 10px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+
+        label {
+            font-weight: bold;
+            color: #3d2c1d;
+        }
+
+        input {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0 16px 0;
+            border-radius: 6px;
+            border: 1px solid #c9a961;
+        }
+
+        .total-box {
+            font-size: 1.3rem;
+            color: #3d2c1d;
+            margin-top: 10px;
+            text-align: right;
+            font-weight: bold;
+        }
+
+        .pay-btn {
+    width: 70%;                        /* smaller width */
+    margin: 25px auto 10px auto;       /* centered + clean spacing */
+    display: block;
+    padding: 14px 0;
+    text-align: center;
+    background: #c9a961;
+    color: #3d2c1d;
+    font-weight: bold;
+    font-size: 1.2rem;
+    border-radius: 10px;               /* smoother edges */
+    text-decoration: none;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.12);
+    transition: 0.2s ease-in-out;
+}
+
+.pay-btn:hover {
+    background: #b89c51;
+    transform: translateY(-2px);
+}
+
+    </style>
+</head>
+<body>
+
+<h1>Checkout</h1>
+
+<div class="checkout-box">
+    
+    <label>Name</label>
+    <input type="text" id="name" placeholder="Enter your name" required>
+
+    <label>Email</label>
+    <input type="email" id="email" placeholder="Enter your email" required>
+
+    <label>Phone</label>
+    <input type="tel" id="phone" placeholder="Enter your phone number" required>
+
+    <label>Shipping Address</label>
+    <input type="text" id="address" placeholder="Flat / House No, Street" required>
+
+    <label>City</label>
+    <input type="text" id="city" placeholder="Enter your city" required>
+
+    <label>Postal Code</label>
+    <input type="text" id="postal" placeholder="Enter postal code" required>
+
+    <p class="total-box">Total Amount: ₹<span id="final-total">0</span></p>
+
+    <a href="payment.html" class="pay-btn" onclick="saveDetails()">Proceed to Pay</a>
+</div>
+
+<script>
+    // Display total from cart
+    document.getElementById("final-total").innerText = localStorage.getItem("finalTotal");
+
+    function saveDetails() {
+        localStorage.setItem("custName", document.getElementById("name").value);
+        localStorage.setItem("custEmail", document.getElementById("email").value);
+        localStorage.setItem("custPhone", document.getElementById("phone").value);
+        localStorage.setItem("custAddress", document.getElementById("address").value);
+        localStorage.setItem("custCity", document.getElementById("city").value);
+        localStorage.setItem("custPostal", document.getElementById("postal").value);
+
+        // Also store the total for payment page
+        localStorage.setItem("totalAmount", localStorage.getItem("finalTotal"));
+    }
+</script>
+
+</body>
+</html>
